@@ -164,7 +164,7 @@ docker compose up -d --build
 The Docker Compose configuration bind-mounts:
 
 ```text
-./data/food_waste.db -> /app/data/food_waste.db
+./data -> /app/data
 ./static/uploads     -> /app/static/uploads
 ```
 

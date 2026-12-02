@@ -20,6 +20,9 @@ model = joblib.load(os.environ.get("FOODSHARE_MODEL", os.path.join(PROJECT_ROOT,
 
 
 def get_db():
+    database_directory = os.path.dirname(DATABASE)
+    if database_directory:
+        os.makedirs(database_directory, exist_ok=True)
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     return conn

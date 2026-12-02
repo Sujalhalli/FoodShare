@@ -13,6 +13,6 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      - ./data/food_waste.db:/app/data/food_waste.db
+      - ./data:/app/data
       - ./static/uploads:/app/static/uploads
     restart: unless-stopped
