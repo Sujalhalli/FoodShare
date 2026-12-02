@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donations Management - FoodShare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-body donations-page">
+    <div class="dash-app-layout">
+        <aside class="dash-sidebar">
+            <div class="dash-sidebar-top">
+                <a href="/dashboard" class="dash-brand-block">
+                    <div class="dash-brand-icon">
+                        <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
+                            <circle cx="18" cy="18" r="18" fill="#ffffff" fill-opacity="0.15"/>
+                            <path d="M12 24C12 24 13 18 18 14C23 10 25 10 25 10C25 10 25 12 22 17C19 22 14 24 12 24Z" fill="#4ade80"/>
+                            <path d="M17 15L12 24" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="dash-brand-text">
+                        <span class="dash-brand-title">FoodShare</span>
+                        <span class="dash-brand-sub">Predict • Reduce • Donate</span>
+                    </div>
+                </a>
+                <nav class="dash-sidebar-nav" aria-label="Main navigation">
+                    <a href="/dashboard" class="dash-nav-item"><span class="donations-nav-icon">⌂</span><span>Dashboard</span></a>
+                    <a href="/predict" class="dash-nav-item"><span class="donations-nav-icon">⌁</span><span>Predict Food Waste</span></a>
+                    <a href="/surplus" class="dash-nav-item"><span class="donations-nav-icon">▣</span><span>Surplus Food</span></a>
+                    <a href="/donations" class="dash-nav-item active"><span class="donations-nav-icon">♡</span><span>Donations</span></a>
+                    <a href="/prediction-history" class="dash-nav-item"><span class="donations-nav-icon">◷</span><span>Prediction History</span></a>
+                    <a href="/about" class="dash-nav-item" aria-label="About" title="About"><span class="donations-nav-icon">ⓘ</span><span>About</span></a>
+                    <a href="/profile" class="dash-nav-item" aria-label="My Profile" title="My Profile"><svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>My Profile</span></a>
+                    <a href="/logout" class="dash-nav-item dash-nav-logout"><span class="donations-nav-icon">⇥</span><span>Logout</span></a>
+                </nav>
+            </div>
+            <div class="dash-sidebar-leaves" aria-hidden="true">
+                <svg viewBox="0 0 160 140" width="160" height="140" fill="none"><path d="M-10 140 C10 100 35 60 85 45 C75 90 40 120 -10 140 Z" fill="#22c55e" opacity=".4"/><path d="M-20 140 C20 110 60 90 120 95 C90 120 50 135 -20 140 Z" fill="#4ade80" opacity=".3"/></svg>
+            </div>
+        </aside>
+
+        <main class="dash-main-area donations-main">
+            <header class="dash-top-header">
+                <div class="donations-breadcrumb">FoodShare <span>/</span> Donations</div>
+                <div class="dash-user-controls">
+                    <a href="/profile" class="dash-user-pill">
+                        <div class="dash-user-avatar"><span>{{ (session.name or 'U')[:1]|upper }}</span></div>
+                        <div class="dash-user-meta">
+                            <span class="dash-user-name">{{ session.name }}</span>
+                            <span class="donations-user-type">{{ user_type }}</span>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <section class="donations-content">
+                <div class="donations-title-row">
+                    <div>
+                        <h1>{% if user_type == 'Recipient' %}Available Food Donations{% else %}Donations Management{% endif %}</h1>
+                        <p>{% if user_type == 'Recipient' %}Browse available food shared by donors and view food you have taken.{% else %}Track your surplus food and see which recipient has taken it.{% endif %}</p>
+                    </div>
+                    {% if user_type != 'Recipient' %}<a class="donations-add-button" href="/surplus">+ Add Surplus Food</a>{% endif %}
+                </div>
+
+                {% if notice %}
+                <div class="donations-notice donations-notice-{{ notice[0] }}" role="status">{{ notice[1] }}</div>
+                {% endif %}
+
+                <div class="donations-stats">
+                    <article class="donations-stat-card">
+                        <span class="donations-stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+                        </span>
+                        <div><p>{% if user_type == 'Recipient' %}Food Records{% else %}Total Donations{% endif %}</p><strong>{{ stats.total }}</strong></div>
+                    </article>
+                    <article class="donations-stat-card">
+                        <span class="donations-stat-icon available" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+                        </span>
+                        <div><p>{% if user_type == 'Recipient' %}Available Food{% else %}Available Food{% endif %}</p><strong>{{ stats.available }}</strong></div>
+                    </article>
+                    <article class="donations-stat-card">
+                        <span class="donations-stat-icon progress" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/></svg>
+                        </span>
+                        <div><p>{% if user_type == 'Recipient' %}Taken{% else %}Taken by Recipients{% endif %}</p><strong>{{ stats.in_progress }}</strong></div>
+                    </article>
+                    <article class="donations-stat-card">
+                        <span class="donations-stat-icon completed" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+                        </span>
+                        <div><p>Donated</p><strong>{{ stats.completed }}</strong></div>
+                    </article>
+                    <article class="donations-stat-card">
+                        <span class="donations-stat-icon attention" aria-hidden="true">!</span>
+                        <div><p>Food Expired</p><strong>{{ stats.attention }}</strong></div>
+                    </article>
+                </div>
+
+                <section class="donations-panel">
+                    <div class="donations-panel-heading">
+                        <div>
+                            <h2>Donation Records</h2>
+                            <p>Search donation records and review food, pickup, recipient, and safety details.</p>
+                        </div>
+                        <span class="donations-record-count">{{ stats.total }} records</span>
+                    </div>
+
+                    <div class="donations-filters">
+                        <label class="donations-search">
+                            <span aria-hidden="true">⌕</span>
+                            <input type="search" id="donationSearch" placeholder="Search by Donation ID (e.g. DON0001)" aria-label="Search by Donation ID">
+                        </label>
+                        <select id="statusFilter" aria-label="Filter by donation status">
+                            <option value="">All statuses</option>
+                            <option>Available</option>
+                            <option>Requested</option>
+                            <option>Accepted</option>
+                            <option>Picked Up</option>
+                            <option>Donated</option>
+                            <option>Food Expired</option>
+                        </select>
+                        <select id="recipientFilter" aria-label="Filter by recipient type">
+                            <option value="">All recipient types</option>
+                            <option>NGO</option>
+                            <option>Orphanage</option>
+                            <option>Any organization</option>
+                        </select>
+                        <button class="donations-reset-button" type="button" id="resetFilters">Reset</button>
+                    </div>
+
+                    <div class="donations-table-wrap">
+                        <table class="donations-table">
+                            <thead>
+                                <tr>
+                                    <th>Donation ID</th>
+                                    <th>Food Name</th>
+                                    <th>Quantity</th>
+                                    <th>Donor</th>
+                                    <th>NGO / Orphanage</th>
+                                    <th>Pickup Time</th>
+                                    <th>Status</th>
+                                    <th>Details</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="donationRows">
+                                {% for item in donation_records %}
+                                <tr data-donation-index="{{ loop.index0 }}">
+                                    <td><strong class="donations-id">{{ item['donation_id'] }}</strong></td>
+                                    <td>
+                                        <strong>{{ item['food_name'] }}</strong>
+                                        {% if item['food_category'] %}<small>{{ item['food_category'] }}</small>{% endif %}
+                                    </td>
+                                    <td>{{ item['quantity'] }} {{ item['quantity_unit'] or 'kg' }}</td>
+                                    <td>{{ item['donor_name'] }}</td>
+                                    <td>{{ item['recipient_name'] }}</td>
+                                    <td>{{ item['pickup_time'] or item['delivery_option'] or '—' }}</td>
+                                    <td><span class="donations-status status-{{ item['status']|lower|replace(' - ', '-')|replace(' ', '-') }}">{{ item['status'] }}</span></td>
+                                    <td><button class="donations-view-button" type="button" data-details-index="{{ loop.index0 }}">View details</button></td>
+                                    <td>
+                                        {% if user_type == 'Recipient' and item['status'] == 'Available' %}
+                                        <form method="post" action="{{ url_for('request_donation', food_id=item['id']) }}" class="donations-request-form">
+                                            <button class="donations-request-button" type="submit">Take Food</button>
+                                        </form>
+                                        {% elif user_type != 'Recipient' and item['status'] == 'Requested' %}
+                                        <form method="post" action="{{ url_for('mark_donated', food_id=item['id']) }}" class="donations-request-form">
+                                            <button class="donations-request-button" type="submit">Mark Donated</button>
+                                        </form>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="donations-empty" id="donationsEmpty" {% if donation_records %}hidden{% endif %}>
+                        <strong>{% if user_type == 'Recipient' %}No available food or donation history found.{% else %}No donation records found.{% endif %}</strong>
+                        {% if user_type != 'Recipient' %}
+                        <p>Submit surplus food to create a donation record.</p>
+                        <a href="/surplus">Register surplus food</a>
+                        {% endif %}
+                    </div>
+                </section>
+
+                <p class="donations-safety-reminder">Food safety reminder: only properly handled, unserved food should be donated. A donor-entered deadline does not certify food safety.</p>
+            </section>
+        </main>
+    </div>
+
+    <dialog class="donations-dialog" id="donationDialog" aria-labelledby="dialogTitle">
+        <div class="donations-dialog-header">
+            <div>
+                <span>Donation record</span>
+                <h2 id="dialogTitle">Complete Donation Details</h2>
+            </div>
+            <button type="button" class="donations-dialog-close" id="closeDialog" aria-label="Close details">×</button>
+        </div>
+        <div class="donations-dialog-body">
+            <div class="donations-dialog-image" id="donationPhotoWrap" hidden></div>
+            <div class="donations-detail-grid" id="donationDetails"></div>
+            <p class="donations-tracking-note">Food is available only while it remains safe to consume. A donor-entered deadline does not verify food safety.</p>
+        </div>
+    </dialog>
+
+    <script type="application/json" id="donationRecordsData">{{ donation_records|tojson }}</script>
+    <script>
+        const donationRecords = JSON.parse(document.getElementById('donationRecordsData').textContent);
+        const detailFields = [
+            ['donation_id', 'Donation ID'],
+            ['created_at', 'Donation Date'],
+            ['food_name', 'Food Name'],
+            ['food_category', 'Food Category'],
+            ['food_type', 'Food Type'],
+            ['quantity', 'Available Quantity'],
+            ['quantity_unit', 'Quantity Unit'],
+            ['people_fed', 'People It Can Feed'],
+            ['description', 'Food Description'],
+            ['preparation_date', 'Preparation Date'],
+            ['preparation_time', 'Preparation Time'],
+            ['safe_deadline', 'Safe Consumption Deadline (donor stated)'],
+            ['storage_condition', 'Storage Condition'],
+            ['packaging_status', 'Packaging Status'],
+            ['food_condition', 'Food Condition'],
+            ['handling_confirmed', 'Unserved Food Confirmation'],
+            ['donor_name', 'Donor Name'],
+            ['donor_type', 'Donor Type'],
+            ['user_email', 'Donor Account'],
+            ['contact_number', 'Contact Number'],
+            ['pickup_address', 'Pickup Address'],
+            ['pickup_time', 'Available Pickup Time'],
+            ['delivery_option', 'Delivery Option'],
+            ['recipient_type', 'Recipient Type'],
+            ['recipient_name', 'Preferred Organization'],
+            ['donation_availability', 'Donation Availability'],
+            ['pickup_responsibility', 'Pickup Responsibility'],
+            ['special_instructions', 'Special Instructions'],
+            ['status', 'Donation Status']
+        ];
+
+        const searchInput = document.getElementById('donationSearch');
+        const statusFilter = document.getElementById('statusFilter');
+        const recipientFilter = document.getElementById('recipientFilter');
+        const rows = Array.from(document.querySelectorAll('#donationRows tr'));
+        const emptyState = document.getElementById('donationsEmpty');
+        const dialog = document.getElementById('donationDialog');
+
+        function applyFilters() {
+            const query = normalizeDonationId(searchInput.value);
+            const status = statusFilter.value;
+            const recipientType = recipientFilter.value;
+            let visibleCount = 0;
+
+            rows.forEach((row) => {
+                const record = donationRecords[Number(row.dataset.donationIndex)];
+                const donationId = normalizeDonationId(record.donation_id);
+                const matches = (!query || donationId === query)
+                    && (!status || record.status === status)
+                    && (!recipientType || record.recipient_type === recipientType);
+                row.hidden = !matches;
+                if (matches) visibleCount += 1;
+            });
+
+            emptyState.hidden = visibleCount > 0;
+        }
+
+        function normalizeDonationId(value) {
+            const normalized = String(value || '')
+                .trim()
+                .toLocaleUpperCase()
+                .replace(/^#/, '')
+                .replace(/\s+/g, '');
+            const numericId = normalized.replace(/^DON/, '').replace(/^0+(?=\d)/, '');
+            return /^\d+$/.test(numericId) ? numericId : normalized;
+        }
+
+        function showDetails(index) {
+            const record = donationRecords[index];
+            const details = document.getElementById('donationDetails');
+            const photoWrap = document.getElementById('donationPhotoWrap');
+            details.replaceChildren();
+            photoWrap.replaceChildren();
+            photoWrap.hidden = !record.photo_url;
+
+            if (record.photo_url) {
+                const image = document.createElement('img');
+                image.src = record.photo_url;
+                image.alt = `Photo of ${record.food_name}`;
+                photoWrap.append(image);
+            }
+
+            detailFields.forEach(([key, label]) => {
+                const card = document.createElement('div');
+                card.className = 'donations-detail-item';
+                const caption = document.createElement('span');
+                caption.textContent = label;
+                const value = document.createElement('strong');
+                const rawValue = record[key];
+                value.textContent = ['handling_confirmed'].includes(key)
+                    ? (rawValue ? 'Confirmed' : 'Not confirmed')
+                    : (rawValue === null || rawValue === undefined || rawValue === '' ? '—' : String(rawValue));
+                card.append(caption, value);
+                details.append(card);
+            });
+
+            dialog.showModal();
+        }
+
+        document.getElementById('donationRows').addEventListener('click', (event) => {
+            const button = event.target.closest('[data-details-index]');
+            if (button) showDetails(Number(button.dataset.detailsIndex));
+        });
+        searchInput.addEventListener('input', applyFilters);
+        statusFilter.addEventListener('change', applyFilters);
+        recipientFilter.addEventListener('change', applyFilters);
+        document.getElementById('resetFilters').addEventListener('click', () => {
+            searchInput.value = '';
+            statusFilter.value = '';
+            recipientFilter.value = '';
+            applyFilters();
+        });
+        document.getElementById('closeDialog').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) dialog.close();
+        });
+
+    </script>
+</body>
+</html>

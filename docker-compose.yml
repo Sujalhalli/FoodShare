@@ -1,0 +1,18 @@
+services:
+  foodshare:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: foodshare-app
+    env_file:
+      - .env
+    environment:
+      PORT: "5000"
+      FOODSHARE_DATABASE: /app/data/food_waste.db
+      FOODSHARE_MODEL: /app/food_waste_model.pkl
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data/food_waste.db:/app/data/food_waste.db
+      - ./static/uploads:/app/static/uploads
+    restart: unless-stopped

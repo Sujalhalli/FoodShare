@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About FoodShare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-body about-page">
+    <div class="dash-app-layout">
+        <aside class="dash-sidebar">
+            <div class="dash-sidebar-top">
+                <a href="/dashboard" class="dash-brand-block">
+                    <div class="dash-brand-icon">
+                        <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
+                            <circle cx="18" cy="18" r="18" fill="#ffffff" fill-opacity="0.15"/>
+                            <path d="M12 24C12 24 13 18 18 14C23 10 25 10 25 10C25 10 25 12 22 17C19 22 14 24 12 24Z" fill="#4ade80"/>
+                            <path d="M17 15L12 24" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="dash-brand-text">
+                        <span class="dash-brand-title">FoodShare</span>
+                        <span class="dash-brand-sub">Predict • Reduce • Donate</span>
+                    </div>
+                </a>
+                <nav class="dash-sidebar-nav" aria-label="Main navigation">
+                    <a href="/dashboard" class="dash-nav-item"><span class="about-nav-icon">⌂</span><span>Dashboard</span></a>
+                    <a href="/predict" class="dash-nav-item"><span class="about-nav-icon">⌁</span><span>Predict Food Waste</span></a>
+                    <a href="/surplus" class="dash-nav-item"><span class="about-nav-icon">▣</span><span>Surplus Food</span></a>
+                    <a href="/donations" class="dash-nav-item"><span class="about-nav-icon">♡</span><span>Donations</span></a>
+                    <a href="/prediction-history" class="dash-nav-item"><span class="about-nav-icon">◷</span><span>Prediction History</span></a>
+                    <a href="/about" class="dash-nav-item active" aria-label="About Us" title="About Us"><span class="about-nav-icon">ⓘ</span><span>About Us</span></a>
+                    <a href="/profile" class="dash-nav-item" aria-label="My Profile" title="My Profile"><svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>My Profile</span></a>
+                    <a href="/logout" class="dash-nav-item dash-nav-logout"><span class="about-nav-icon">⇥</span><span>Logout</span></a>
+                </nav>
+            </div>
+            <div class="dash-sidebar-leaves" aria-hidden="true">
+                <svg viewBox="0 0 160 140" width="160" height="140" fill="none"><path d="M-10 140 C10 100 35 60 85 45 C75 90 40 120 -10 140 Z" fill="#22c55e" opacity=".4"/><path d="M-20 140 C20 110 60 90 120 95 C90 120 50 135 -20 140 Z" fill="#4ade80" opacity=".3"/></svg>
+            </div>
+        </aside>
+
+        <main class="dash-main-area about-main">
+            <header class="dash-top-header">
+                <div class="about-breadcrumb">FoodShare <span>/</span> About Us</div>
+                <div class="dash-user-controls">
+                    <a href="/profile" class="dash-user-pill">
+                        <div class="dash-user-avatar"><span>{{ (session.name or 'U')[:1]|upper }}</span></div>
+                        <div class="dash-user-meta"><span class="dash-user-name">{{ session.name }}</span></div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="about-content">
+                <section class="about-hero">
+                    <img src="{{ url_for('static', filename='images/food_box.jpg') }}" alt="Fresh food prepared for donation">
+                    <div class="about-hero-overlay"></div>
+                    <div class="about-hero-copy">
+                        <span class="about-eyebrow">Welcome to FoodShare</span>
+                        <h1>Smart Food Planning.<br>Less Waste. More Sharing.</h1>
+                        <p>We bring machine-learning food planning and surplus donation together to help communities prepare thoughtfully and share safe, untouched food.</p>
+                        <div class="about-hero-actions">
+                            <a class="about-button about-button-light" href="/predict">Try Food Prediction <span aria-hidden="true">→</span></a>
+                            <a class="about-button about-button-transparent" href="/surplus">Donate Surplus Food</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-section about-intro" id="project">
+                    <div>
+                        <span class="about-eyebrow">Who we are</span>
+                        <h2>About Our Project</h2>
+                        <p><strong>FoodShare — Food Waste Prediction &amp; Surplus Food Donation System</strong> is an academic web application that supports better meal planning and responsible food sharing.</p>
+                        <p>Before cooking, users enter expected attendance and previous food usage. The Random Forest model estimates food waste, while the application calculates a recommended preparation quantity. After serving, users can record actual results and register safe surplus food for recipient coordination.</p>
+                        <p>Prediction history and donation records keep the information in one place, so users can review planning decisions and food-sharing activity.</p>
+                    </div>
+                    <div class="about-intro-visual">
+                        <span class="about-impact-kicker">Our focus</span>
+                        <strong class="about-impact-title">Good food deserves a plan — and a second chance.</strong>
+                        <div class="about-impact-flow" aria-label="Predict, prepare, share">
+                            <span><b aria-hidden="true">⌁</b> Predict</span>
+                            <i aria-hidden="true"></i>
+                            <span><b aria-hidden="true">♨</b> Prepare</span>
+                            <i aria-hidden="true"></i>
+                            <span><b aria-hidden="true">♡</b> Share</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <div class="about-purpose-grid">
+                        <article class="about-info-card">
+                            <span class="about-symbol" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+                            </span>
+                            <h3>Our Mission</h3>
+                            <p>Reduce avoidable food waste through data-informed planning and encourage safe, responsible food donation.</p>
+                        </article>
+                        <article class="about-info-card">
+                            <span class="about-symbol about-symbol-heart" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+                            </span>
+                            <h3>Our Vision</h3>
+                            <p>Support a sustainable, hunger-free community where food is valued and safe surplus can reach people in need.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <div class="about-section-heading">
+                        <span class="about-eyebrow">The challenge and solution</span>
+                        <h2>Why FoodShare?</h2>
+                        <p>Uncertain attendance and disconnected donation processes can lead to excess food while nearby communities need support.</p>
+                    </div>
+                    <div class="about-purpose-grid">
+                        <article class="about-info-card about-problem-card">
+                            <span class="about-symbol" aria-hidden="true">!</span>
+                            <h3>The Problem</h3>
+                            <p>Without useful planning data, kitchens may over-prepare. Safe surplus can also go unused when donors and recipient organizations cannot coordinate.</p>
+                        </article>
+                        <article class="about-info-card">
+                            <span class="about-symbol" aria-hidden="true">✦</span>
+                            <h3>Our Solution</h3>
+                            <p>Estimate food needs before cooking, review actual usage afterward, and register safe surplus with preparation and pickup details.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <div class="about-section-heading">
+                        <span class="about-eyebrow">A simple process</span>
+                        <h2>How FoodShare Works</h2>
+                    </div>
+                    <div class="about-steps">
+                        <article class="about-step"><span>01</span><div class="about-step-icon" aria-hidden="true">⌕</div><h3>Enter Details</h3><p>Provide meal, event, attendance, and previous usage details.</p></article>
+                        <article class="about-step"><span>02</span><div class="about-step-icon" aria-hidden="true">⌁</div><h3>Predict</h3><p>Use the trained model to estimate waste and recommended food.</p></article>
+                        <article class="about-step"><span>03</span><div class="about-step-icon" aria-hidden="true">♨</div><h3>Prepare</h3><p>Plan the meal using the recommended quantity.</p></article>
+                        <article class="about-step"><span>04</span><div class="about-step-icon" aria-hidden="true">♡</div><h3>Donate</h3><p>Register safe, unserved surplus for recipient coordination.</p></article>
+                        <article class="about-step"><span>05</span><div class="about-step-icon" aria-hidden="true">✓</div><h3>Track</h3><p>Review prediction history, actual usage, and donations.</p></article>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <div class="about-section-heading">
+                        <span class="about-eyebrow">What you can do</span>
+                        <h2>Key Features</h2>
+                    </div>
+                    <div class="about-feature-grid">
+                        <article class="about-feature-card">
+                            <div class="about-feature-image about-feature-prediction">
+                                <span aria-hidden="true">⌁</span>
+                            </div>
+                            <div class="about-feature-copy"><h3>AI Food Prediction</h3><p>Estimate recommended food quantity and expected waste before cooking with a Random Forest regression model.</p></div>
+                        </article>
+                        <article class="about-feature-card">
+                            <div class="about-feature-image about-feature-donation">
+                                <span aria-hidden="true">♡</span>
+                            </div>
+                            <div class="about-feature-copy"><h3>Surplus Food Donation</h3><p>Register food details, preparation and storage information, deadline, and pickup preferences.</p></div>
+                        </article>
+                        <article class="about-feature-card">
+                            <div class="about-feature-image about-feature-history">
+                                <span aria-hidden="true">◷</span>
+                            </div>
+                            <div class="about-feature-copy"><h3>Prediction History</h3><p>Review saved model results and compare them with actual food usage after serving.</p></div>
+                        </article>
+                        <article class="about-feature-card">
+                            <div class="about-feature-image about-feature-tracking">
+                                <span aria-hidden="true">✓</span>
+                            </div>
+                            <div class="about-feature-copy"><h3>Donation Records</h3><p>Review saved donation details, availability, pickup arrangements, and current status.</p></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <div class="about-section-heading">
+                        <span class="about-eyebrow">The impact we aim for</span>
+                        <h2>Benefits of FoodShare</h2>
+                    </div>
+                    <div class="about-benefits-grid">
+                        <article class="about-info-card">
+                            <span class="about-symbol" aria-hidden="true">↗</span>
+                            <h3>Improve Meal Planning</h3>
+                            <p>Use expected attendance and previous food usage to make more informed preparation plans.</p>
+                        </article>
+                        <article class="about-info-card">
+                            <span class="about-symbol about-symbol-heart" aria-hidden="true">♧</span>
+                            <h3>Reduce Avoidable Waste</h3>
+                            <p>Review predicted and actual food usage to learn from each meal over time.</p>
+                        </article>
+                        <article class="about-info-card">
+                            <span class="about-symbol" aria-hidden="true">♡</span>
+                            <h3>Support Responsible Sharing</h3>
+                            <p>Make safe surplus easier to register for pickup and coordination with recipients.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="about-section about-audience-section">
+                    <div class="about-section-heading">
+                        <span class="about-eyebrow">Designed for communities</span>
+                        <h2>Who Can Use FoodShare?</h2>
+                    </div>
+                    <div class="about-audience">
+                        <span>Canteens</span><span>Restaurants</span><span>Hotels</span><span>PGs &amp; Hostels</span>
+                        <span>Event Organizers</span><span>NGOs</span><span>Orphanages</span>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <div class="about-section-heading">
+                        <span class="about-eyebrow">Made with practical tools</span>
+                        <h2>Technology Used</h2>
+                        <p>FoodShare combines a Python web application, a local database, and a trained machine-learning model.</p>
+                    </div>
+                    <div class="about-tech-grid">
+                        <div><span>Py</span><strong>Python</strong></div>
+                        <div><span>Fl</span><strong>Flask</strong></div>
+                        <div><span>ML</span><strong>Scikit-learn</strong></div>
+                        <div><span>RF</span><strong>Random Forest</strong></div>
+                        <div><span>DB</span><strong>SQLite</strong></div>
+                        <div><span>JS</span><strong>HTML, CSS &amp; JavaScript</strong></div>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <div class="about-section-heading">
+                        <span class="about-eyebrow">Food safety first</span>
+                        <h2>Responsible Food Donation</h2>
+                    </div>
+                    <div class="about-safety-notice">
+                        <span aria-hidden="true">!</span>
+                        <p><strong>Only safe, properly handled, untouched food should be donated.</strong> Never donate food from a customer's plate or food that is spoiled. Follow applicable food safety requirements; a donor-entered consumption deadline does not prove that food is safe.</p>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <div class="about-section-heading">
+                        <span class="about-eyebrow">People and contributions</span>
+                        <h2>Our Team</h2>
+                        <p>Project contribution areas for the FoodShare academic project.</p>
+                    </div>
+                    <div class="about-team-grid">
+                        <article class="about-team-card">
+                            <span class="about-team-avatar" aria-hidden="true">ML</span>
+                            <div><h3>Prediction &amp; Machine Learning</h3><p>Model development, prediction logic, and evaluation of actual food usage.</p></div>
+                        </article>
+                        <article class="about-team-card">
+                            <span class="about-team-avatar about-team-avatar-alt" aria-hidden="true">WEB</span>
+                            <div><h3>Web Application &amp; Data</h3><p>Flask routes, SQLite persistence, responsive interface, and donation workflow.</p></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="about-section" id="contact">
+                    <div class="about-section-heading">
+                        <span class="about-eyebrow">Get in touch</span>
+                        <h2>Contact Us</h2>
+                        <p>Questions, feedback, or ideas for reducing food waste? Send the project team a message.</p>
+                    </div>
+                    <div class="about-contact-grid">
+                        <div class="about-contact-card">
+                            <span class="about-contact-mark" aria-hidden="true">♡</span>
+                            <h3>Let’s make every meal matter.</h3>
+                            <p>We welcome suggestions from students, food providers, NGOs, and community organizations.</p>
+                            <div class="about-contact-note">Messages are saved in the project database. This prototype does not send email notifications.</div>
+                        </div>
+                        <form class="about-contact-form" method="POST" action="{{ url_for('about') }}#contact">
+                            {% if contact_sent %}
+                            <div class="about-form-alert success" role="status">Thanks for reaching out. Your message has been saved.</div>
+                            {% endif %}
+                            {% if error %}
+                            <div class="about-form-alert error" role="alert">{{ error }}</div>
+                            {% endif %}
+                            <label>Full Name *
+                                <input type="text" name="full_name" maxlength="100" value="{{ request.form.get('full_name', session.name) }}" placeholder="Enter your name" required>
+                            </label>
+                            <label>Email Address *
+                                <input type="email" name="email" maxlength="150" value="{{ request.form.get('email', session.email) }}" placeholder="you@example.com" required>
+                            </label>
+                            <label>Subject *
+                                <select name="subject" required>
+                                    <option value="">Select a subject</option>
+                                    {% for option in ['General Inquiry', 'Food Donation', 'NGO Partnership', 'Technical Support', 'Feedback'] %}
+                                    <option value="{{ option }}" {% if request.form.get('subject') == option %}selected{% endif %}>{{ option }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                            <label>Message *
+                                <textarea name="message" rows="5" maxlength="2000" placeholder="How can we help?" required>{{ request.form.get('message', '') }}</textarea>
+                            </label>
+                            <button type="submit" class="about-button about-button-submit">Send Message <span aria-hidden="true">→</span></button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="about-footer">
+                <div><strong>FoodShare</strong><span>Predict. Reduce. Donate.</span><small>Academic project · © {{ current_year }} FoodShare</small></div>
+                <nav aria-label="Footer navigation">
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/predict">Prediction</a>
+                    <a href="/surplus">Donate</a>
+                    <a href="/donations">Donations</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

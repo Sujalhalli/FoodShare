@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodShare - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-body">
+
+    <div class="dash-app-layout">
+        <!-- ================= LEFT SIDEBAR ================= -->
+        <aside class="dash-sidebar">
+            <div class="dash-sidebar-top">
+                <!-- Brand Logo -->
+                <a href="/dashboard" class="dash-brand-block">
+                    <div class="dash-brand-icon">
+                        <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+                            <circle cx="18" cy="18" r="18" fill="#ffffff" fill-opacity="0.15"/>
+                            <path d="M12 24C12 24 13 18 18 14C23 10 25 10 25 10C25 10 25 12 22 17C19 22 14 24 12 24Z" fill="#4ade80"/>
+                            <path d="M17 15L12 24" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M20 12C21 15 20 19 15 22" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="dash-brand-text">
+                        <span class="dash-brand-title">FoodShare</span>
+                        <span class="dash-brand-sub">Predict • Reduce • Donate</span>
+                    </div>
+                </a>
+
+                <!-- Navigation Menu -->
+                <nav class="dash-sidebar-nav">
+                    <a href="/dashboard" class="dash-nav-item active">
+                        <svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="/predict" class="dash-nav-item">
+                        <svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        <span>Predict Food Waste</span>
+                    </a>
+
+                    <a href="/surplus" class="dash-nav-item">
+                        <svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                            <path d="m3.3 7 8.7 5 8.7-5"/>
+                            <path d="M12 22V12"/>
+                        </svg>
+                        <span>Surplus Food</span>
+                    </a>
+
+                    <a href="/donations" class="dash-nav-item">
+                        <svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        </svg>
+                        <span>Donations</span>
+                    </a>
+
+                    <a href="/prediction-history" class="dash-nav-item">
+                        <svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>Prediction History</span>
+                    </a>
+
+                    <a href="/about" class="dash-nav-item" aria-label="About" title="About">
+                        <svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 11v5M12 8h.01"/>
+                        </svg>
+                        <span>About</span>
+                    </a>
+
+                    <a href="/profile" class="dash-nav-item" aria-label="My Profile" title="My Profile">
+                        <svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span>My Profile</span>
+                    </a>
+
+                    <a href="/logout" class="dash-nav-item dash-nav-logout">
+                        <svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        <span>Logout</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Foliage Vector Art at Bottom Left Corner -->
+            <div class="dash-sidebar-leaves">
+                <svg viewBox="0 0 160 140" width="160" height="140" fill="none">
+                    <path d="M-10 140 C10 100 35 60 85 45 C75 90 40 120 -10 140 Z" fill="#22c55e" opacity="0.4"/>
+                    <path d="M-20 140 C20 110 60 90 120 95 C90 120 50 135 -20 140 Z" fill="#4ade80" opacity="0.3"/>
+                    <path d="M10 140 C30 115 50 85 95 75 C80 110 50 130 10 140 Z" fill="#15803d" opacity="0.35"/>
+                </svg>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN DASHBOARD AREA ================= -->
+        <main class="dash-main-area">
+            <!-- Top Search and User Bar -->
+            <header class="dash-top-header">
+                <div class="dash-search-container">
+                    <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" id="dashSearchInput" placeholder="Search anything..." oninput="handleDashboardSearch(this.value)" autocomplete="off">
+                </div>
+
+                <div class="dash-user-controls">
+                    <!-- Notification Bell -->
+                    <div class="dash-notif-bell-wrap" onclick="toggleNotifications()" title="Notifications">
+                        <svg class="dash-bell-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                        </svg>
+                        <span class="dash-notif-badge-dot"></span>
+
+                        <!-- Notification Dropdown -->
+                        <div id="dashNotifDropdown" class="dash-notif-dropdown">
+                            <div class="notif-dropdown-header">Notifications</div>
+                            <p class="notif-empty-message">Notifications are not enabled in this prototype.</p>
+                        </div>
+                    </div>
+
+                    <!-- User Profile Dropdown Pill -->
+                    <a href="/profile" class="dash-user-pill">
+                        <div class="dash-user-avatar">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="dash-user-meta">
+                            <span class="dash-user-name">{{ name }}</span>
+                            <span class="dash-user-role">{{ user_type }}</span>
+                        </div>
+                        <svg class="dash-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Dashboard Inner Content (2 Columns Grid) -->
+            <div class="dash-content-grid">
+                <!-- ================= LEFT COLUMN ================= -->
+                <div class="dash-left-column">
+                    <!-- Title & Date Row -->
+                    <div class="dash-headline-row">
+                        <h1 class="dash-page-title">Dashboard</h1>
+                        <div class="dash-date-indicator">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <span>{{ current_date }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Welcome Hero Banner -->
+                    <div class="dash-welcome-card">
+                        <div class="dash-welcome-info">
+                            <h2 class="dash-welcome-heading">Welcome Back, <span class="text-green-bold">{{ name }}!</span> 👋</h2>
+                            <p class="dash-welcome-sub">Manage food waste, predict surplus, and donate food to help reduce hunger and food waste.</p>
+                        </div>
+                        <div class="dash-welcome-media">
+                            <img src="{{ url_for('static', filename='images/food_box.jpg') }}" alt="Food Donation Box" class="welcome-box-img">
+                        </div>
+                    </div>
+
+                    <!-- 4 Stat Metric Cards -->
+                    <div class="dash-stats-row">
+                        <!-- Card 1: Predictions Made -->
+                        <div class="dash-stat-box">
+                            <div class="stat-top-meta">
+                                <div class="stat-icon-square stat-green-bg">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="20" x2="18" y2="10"/>
+                                        <line x1="12" y1="20" x2="12" y2="4"/>
+                                        <line x1="6" y1="20" x2="6" y2="14"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-label-wrap">
+                                    <span class="stat-label-title">Predictions Made</span>
+                                    <div class="stat-val-row">
+                                        <span class="stat-big-num">{{ total_predictions }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Surplus Food -->
+                        <div class="dash-stat-box">
+                            <div class="stat-top-meta">
+                                <div class="stat-icon-square stat-orange-bg">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                                        <path d="m3.3 7 8.7 5 8.7-5"/>
+                                        <path d="M12 22V12"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-label-wrap">
+                                    <span class="stat-label-title">{% if user_type == 'Recipient' %}Food Shared{% else %}Surplus Listed{% endif %}</span>
+                                    <div class="stat-val-row">
+                                        <span class="stat-big-num">{{ total_quantity }} <span class="stat-unit">kg</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Food Donated -->
+                        <div class="dash-stat-box">
+                            <div class="stat-top-meta">
+                                <div class="stat-icon-square stat-blue-bg">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-label-wrap">
+                                    <span class="stat-label-title">{% if user_type == 'Recipient' %}Food Received{% else %}Food Donated{% endif %}</span>
+                                    <div class="stat-val-row">
+                                        <span class="stat-big-num">{{ donated_quantity }} <span class="stat-unit">kg</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: People Helped -->
+                        <div class="dash-stat-box">
+                            <div class="stat-top-meta">
+                                <div class="stat-icon-square stat-purple-bg">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9333ea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-label-wrap">
+                                    <span class="stat-label-title">Estimated People Helped</span>
+                                    <div class="stat-val-row">
+                                        <span class="stat-big-num">{{ people_helped }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Donations Table Card -->
+                    <div class="dash-table-card">
+                        <div class="dash-table-header">
+                            <div class="dash-table-heading-group">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                                <h3 class="dash-table-title">{% if user_type == 'Recipient' %}Recent Food Offers{% else %}Recent Donations{% endif %}</h3>
+                            </div>
+                            <a href="/donations" class="dash-view-all-link">View All →</a>
+                        </div>
+
+                        <div class="dash-table-container">
+                            <table class="dash-styled-table" id="recentDonationsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Food Item</th>
+                                        <th>Quantity</th>
+                                        <th>{% if user_type == 'Recipient' %}Donor{% else %}Recipient / Availability{% endif %}</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if recent_donations and recent_donations|length > 0 %}
+                                        {% for row in recent_donations %}
+                                            <tr>
+                                                <td class="table-food-col">
+                                                    <span class="food-emoji-circle">
+                                                        {% if 'rice' in row['food_name']|lower %}🍚
+                                                        {% elif 'curry' in row['food_name']|lower or 'dal' in row['food_name']|lower %}🥘
+                                                        {% elif 'chapati' in row['food_name']|lower or 'roti' in row['food_name']|lower %}🫓
+                                                        {% elif 'bread' in row['food_name']|lower %}🍞
+                                                        {% elif 'fruit' in row['food_name']|lower or 'apple' in row['food_name']|lower %}🍎
+                                                        {% else %}🍲{% endif %}
+                                                    </span>
+                                                    <span class="food-title-text">{{ row['food_name'] }}</span>
+                                                </td>
+                                                <td><span class="font-semibold">{{ row['quantity'] }} {{ row['quantity_unit'] or 'kg' }}</span></td>
+                                                <td class="text-secondary">
+                                                    {% if user_type == 'Recipient' %}{{ row['donor_account_name'] or 'FoodShare donor' }}
+                                                    {% elif row['recipient_account_name'] %}{{ row['recipient_account_name'] }}
+                                                    {% elif row['donation_availability'] == 'Specific organization' %}Registered recipient
+                                                    {% else %}Open to registered recipients{% endif %}
+                                                    {% if row['pickup_time'] %}<small>Pickup at {{ row['pickup_time'] }}</small>{% endif %}
+                                                </td>
+                                                <td class="text-secondary">{{ row['created_at'][:11] if row['created_at'] else current_date }}</td>
+                                                <td>
+                                                    {% set row_status = 'Food Expired' if row['status'] == 'Food Expired' else (row['offer_status'] if user_type == 'Recipient' else row['status']) %}
+                                                    <span class="dash-status-badge {% if row_status == 'Donated' or row_status == 'Completed' %}status-delivered{% elif row_status == 'Available' or not row_status %}status-available{% else %}status-in-progress{% endif %}">
+                                                        {% if row_status == 'Donated' %}Completed{% else %}{{ row_status or 'Available' }}{% endif %}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr><td colspan="5" class="text-secondary">{% if user_type == 'Recipient' %}No food offers yet. <a href="/donations">Browse available donations</a>.{% else %}No donations registered yet. <a href="/surplus">Register surplus food</a>.{% endif %}</td></tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= RIGHT COLUMN ================= -->
+                <div class="dash-right-column">
+                    <div class="dash-impact-card">
+                        <div class="impact-card-header">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22C12 22 4 17 4 10C4 6 7 2 12 2C17 2 20 6 20 10C20 17 12 22 12 22Z"/>
+                                <path d="M12 6V16"/>
+                            </svg>
+                            <h3 class="impact-title">Food Impact</h3>
+                        </div>
+
+                        <div class="dash-impact-metrics">
+                            <div><span>Surplus listed (kg)</span><strong>{{ total_quantity }} kg</strong></div>
+                            <div><span>Food donated (kg)</span><strong>{{ donated_quantity }} kg</strong></div>
+                            <div><span>Predicted waste (kg)</span><strong>{{ predicted_waste_total }} kg</strong></div>
+                        </div>
+                        <p class="dash-impact-note">Waste is a model estimate; donation amounts count records entered in kilograms.</p>
+                    </div>
+
+                    <!-- Community Card -->
+                    <div class="dash-community-card">
+                        <div class="community-content-wrap">
+                            <div class="community-plant-icon">
+                                <svg viewBox="0 0 44 44" width="40" height="40" fill="none">
+                                    <!-- Hand holding sprout -->
+                                    <path d="M8 32 C12 32 16 35 22 35 C28 35 32 32 36 32 C37 32 38 33 38 34 C38 37 34 40 22 40 C10 40 6 37 6 34 C6 33 7 32 8 32 Z" fill="#15803d"/>
+                                    <path d="M22 35 V18" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- Leaves -->
+                                    <path d="M22 22 C14 20 12 12 22 10 C22 16 20 20 22 22 Z" fill="#22c55e"/>
+                                    <path d="M22 18 C30 16 32 8 22 6 C22 12 24 16 22 18 Z" fill="#4ade80"/>
+                                </svg>
+                            </div>
+                            <h4 class="community-heading">Together for a<br>Hunger-Free Community</h4>
+                        </div>
+                        <div class="community-bottom-leaf-art">
+                            <svg viewBox="0 0 200 40" width="100%" height="32" fill="none" preserveAspectRatio="none">
+                                <path d="M0 40 Q50 15 100 25 T200 10 L200 40 Z" fill="#22c55e" opacity="0.2"/>
+                                <path d="M140 40 C160 25 180 20 200 28 L200 40 Z" fill="#15803d" opacity="0.3"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        function toggleNotifications() {
+            var d = document.getElementById('dashNotifDropdown');
+            if (d) d.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(e) {
+            var wrap = document.querySelector('.dash-notif-bell-wrap');
+            var d = document.getElementById('dashNotifDropdown');
+            if (wrap && d && !wrap.contains(e.target)) {
+                d.classList.remove('active');
+            }
+        });
+
+        function handleDashboardSearch(query) {
+            var q = (query || '').toLowerCase().trim();
+            var rows = document.querySelectorAll('#recentDonationsTable tbody tr');
+            rows.forEach(function(r) {
+                var text = r.textContent.toLowerCase();
+                r.style.display = (text.indexOf(q) !== -1) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

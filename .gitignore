@@ -1,0 +1,52 @@
+# Python and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private SQLite databases and journals
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.sqlite-journal
+data/
+
+# Private user uploads
+static/uploads/
+
+# IDE and operating system files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Temporary, build and backup files
+__pycache__/
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+*.zip
+*.tar
+*.gz
+build/
+dist/
+

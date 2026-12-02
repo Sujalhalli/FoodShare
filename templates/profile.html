@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | FoodShare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="account-page">
+    <header class="account-header">
+        <div class="account-header-inner">
+            <a class="account-logo" href="/dashboard"><span aria-hidden="true">🌿</span> FoodShare</a>
+            <nav class="account-nav" aria-label="Main navigation">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/predict">Predict Food</a>
+                <a href="/prediction-history">Prediction History</a>
+                <a href="/surplus">Donate Food</a>
+                <a href="/donations">Donations</a>
+                <a href="/about">About</a>
+                <a class="active" href="/profile" aria-current="page">My Profile</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="account-main">
+        <section class="account-hero">
+            <div class="account-avatar">
+                {% if profile.get('profile_photo_path') %}
+                    <img src="{{ url_for('static', filename=profile.get('profile_photo_path')) }}" alt="Profile photo">
+                {% else %}
+                    {{ user.name[:1]|upper }}
+                {% endif %}
+            </div>
+            <div class="account-hero-copy">
+                <h1>{{ user.name }}</h1>
+                <p>{{ user.email }}</p>
+                <span class="account-pill">Active Account · {{ user.user_type }}</span>
+            </div>
+        </section>
+
+        {% if error %}
+            <div class="account-notice account-notice-error" role="alert">{{ error }}</div>
+        {% endif %}
+        {% if notice %}
+            <div class="account-notice {% if notice[0] == 'error' %}account-notice-error{% endif %}" role="status">{{ notice[1] }}</div>
+        {% endif %}
+        {% if user.user_type == 'Recipient' and profile_missing_fields %}
+            <div class="account-notice account-notice-error" role="status">
+                Complete these profile details before browsing or collecting available food:
+                {{ profile_missing_fields|join(', ') }}.
+            </div>
+        {% endif %}
+
+        <section class="account-stats" aria-label="Your FoodShare activity">
+            <article class="account-stat"><small>Total Predictions</small><strong>{{ prediction_stats.total }}</strong></article>
+            <article class="account-stat"><small>{% if user.user_type == 'Recipient' %}Offers Received{% else %}Total Donations{% endif %}</small><strong>{{ donation_stats.total }}</strong></article>
+            <article class="account-stat"><small>{% if user.user_type == 'Recipient' %}Food Received{% else %}Completed Donations{% endif %}</small><strong>{{ donation_stats.completed or 0 }}</strong></article>
+            <article class="account-stat"><small>{% if user.user_type == 'Recipient' %}Food Received{% else %}Food Donated{% endif %}</small><strong>{{ donation_stats.food_donated|round(1) }} kg</strong></article>
+        </section>
+
+        <div class="account-notice account-notice-success" role="status" hidden id="accountClientNotice"></div>
+        <div class="account-layout">
+            <aside class="account-tabs" id="accountTabs" aria-label="Profile sections">
+                <button type="button" class="selected" data-tab="personal">👤 <span>Personal Details</span></button>
+                <button type="button" data-tab="organization">🏢 <span>Organization &amp; Address</span></button>
+                <button type="button" data-tab="preferences">🥗 <span>Preferences</span></button>
+                <button type="button" data-tab="activity">📊 <span>My Activity</span></button>
+                <button type="button" data-tab="security">🔒 <span>Security &amp; Settings</span></button>
+            </aside>
+
+            <div class="account-content">
+                <form method="POST" action="/profile" enctype="multipart/form-data" id="accountProfileForm">
+                    <section class="account-panel" id="personal" data-panel>
+                        <div class="account-panel-heading">
+                            <h2>Personal &amp; Account Information</h2>
+                            <p>Information associated with your FoodShare account.</p>
+                        </div>
+                        <div class="account-form-grid">
+                            <label class="account-field">Full Name *
+                                <input type="text" name="name" value="{{ user.name }}" minlength="2" maxlength="50" autocomplete="name" required>
+                            </label>
+                            <label class="account-field">Username
+                                <input type="text" name="username" value="{{ profile.get('username', '') or '' }}" maxlength="50" autocomplete="username">
+                            </label>
+                            <label class="account-field">Email Address
+                                <input type="email" value="{{ user.email }}" autocomplete="email" readonly>
+                                <small>Email is your sign-in ID and cannot be changed here.</small>
+                            </label>
+                            <label class="account-field">Phone Number{% if user.user_type == 'Recipient' %} *{% endif %}
+                                <input type="tel" name="phone" value="{{ profile.get('phone', '') or '' }}" maxlength="20" autocomplete="tel">
+                                <small>Used for contact and pickup coordination.</small>
+                            </label>
+                            <label class="account-field">User ID
+                                <input type="text" value="{{ user.id }}" readonly>
+                            </label>
+                            <label class="account-field">Account Role
+                                <input type="text" value="{{ user.user_type }}" readonly>
+                            </label>
+                            <label class="account-field">{% if user.user_type == 'Recipient' %}Organization Type{% else %}User Type{% endif %}{% if user.user_type == 'Recipient' %} *{% endif %}
+                                <select name="organization_type">
+                                    <option value="">Select type</option>
+                                    {% for type in (['NGO', 'Orphanage'] if user.user_type == 'Recipient' else ['Individual', 'Restaurant', 'Hotel', 'College Canteen', 'PG', 'Hostel', 'NGO', 'Orphanage']) %}
+                                        <option value="{{ type }}" {% if profile.get('organization_type') == type %}selected{% endif %}>{{ type }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                            <label class="account-field">Registration Date
+                                <input type="text" value="{{ user.registration_date[:10] if user.registration_date else 'Not recorded' }}" readonly>
+                            </label>
+                            <label class="account-field">Account Status
+                                <input type="text" value="Active" readonly>
+                            </label>
+                            <label class="account-field">Profile Photo
+                                <input type="file" name="profile_photo" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                                <small>JPG, PNG or WebP; up to 2 MB.</small>
+                            </label>
+                        </div>
+                        <div class="account-actions">
+                            <button class="account-button" type="submit">Save Personal Details</button>
+                        </div>
+                    </section>
+
+                    <section class="account-panel" id="organization" data-panel hidden>
+                        <div class="account-panel-heading">
+                            <h2>Organization &amp; Address</h2>
+                            <p>Useful for donors, restaurants, canteens, NGOs, and food pickups.</p>
+                        </div>
+                        <div class="account-form-grid">
+                            <label class="account-field">Organization Name{% if user.user_type == 'Recipient' %} *{% endif %}
+                                <input type="text" name="organization_name" value="{{ profile.get('organization_name', '') or '' }}" maxlength="120">
+                            </label>
+                            <label class="account-field">Contact Person{% if user.user_type == 'Recipient' %} *{% endif %}
+                                <input type="text" name="contact_person" value="{{ profile.get('contact_person', '') or '' }}" maxlength="100">
+                            </label>
+                            <label class="account-field account-field-wide">Full Address{% if user.user_type == 'Recipient' %} *{% endif %}
+                                <textarea name="address" autocomplete="street-address" maxlength="200">{{ profile.get('address', '') or '' }}</textarea>
+                            </label>
+                            <label class="account-field">City{% if user.user_type == 'Recipient' %} *{% endif %}
+                                <input type="text" name="city" value="{{ profile.get('city', '') or '' }}" maxlength="200" autocomplete="address-level2">
+                            </label>
+                            <label class="account-field">State{% if user.user_type == 'Recipient' %} *{% endif %}
+                                <input type="text" name="state" value="{{ profile.get('state', '') or '' }}" maxlength="200" autocomplete="address-level1">
+                            </label>
+                            <label class="account-field">PIN Code{% if user.user_type == 'Recipient' %} *{% endif %}
+                                <input type="text" name="pincode" value="{{ profile.get('pincode', '') or '' }}" maxlength="200" inputmode="numeric" autocomplete="postal-code">
+                            </label>
+                        </div>
+                        <div class="account-actions">
+                            <button class="account-button" type="submit">Save Organization Details</button>
+                        </div>
+                    </section>
+
+                    <section class="account-panel" id="preferences" data-panel hidden>
+                        <div class="account-panel-heading">
+                            <h2>Food &amp; Donation Preferences</h2>
+                            <p>Preferences describe your interests; your account role and access remain unchanged.</p>
+                        </div>
+                        <div class="account-form-grid">
+                            <label class="account-field">Food Preference
+                                <select name="food_preference">
+                                    <option value="">Select preference</option>
+                                    {% for preference in ['Vegetarian', 'Non-Vegetarian', 'Vegan', 'Both'] %}
+                                        <option value="{{ preference }}" {% if profile.get('food_preference') == preference %}selected{% endif %}>{{ preference }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                            <label class="account-field">Donation Preference
+                                <select name="donation_preference">
+                                    {% for preference in ['Donor', 'Recipient', 'Both'] %}
+                                        <option value="{{ preference }}" {% if profile.get('donation_preference', user.user_type) == preference %}selected{% endif %}>{{ preference }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                            <label class="account-field">Preferred Pickup Time
+                                <input type="time" name="preferred_pickup_time" value="{{ profile.get('preferred_pickup_time', '') or '' }}">
+                            </label>
+                        </div>
+                        <div class="account-checks">
+                            <label><input type="checkbox" name="pickup_available" {% if profile.get('pickup_available') %}checked{% endif %}> Pickup Available</label>
+                            <label><input type="checkbox" name="delivery_available" {% if profile.get('delivery_available') %}checked{% endif %}> Delivery Available</label>
+                        </div>
+                        <h3 class="account-subheading">Notification Preferences</h3>
+                        <p class="account-hint">Saved preferences; notifications are not yet enabled.</p>
+                        <div class="account-checks">
+                            <label><input type="checkbox" name="notify_requests" {% if profile.get('notify_requests', 1) %}checked{% endif %}> Donation request alerts</label>
+                            <label><input type="checkbox" name="notify_pickup" {% if profile.get('notify_pickup', 1) %}checked{% endif %}> Pickup status updates</label>
+                            <label><input type="checkbox" name="notify_prediction" {% if profile.get('notify_prediction') %}checked{% endif %}> Prediction reminders</label>
+                        </div>
+                        <div class="account-actions">
+                            <button class="account-button" type="submit">Save Preferences</button>
+                        </div>
+                    </section>
+                </form>
+
+                <section class="account-panel" id="activity" data-panel hidden>
+                    <div class="account-panel-heading">
+                        <h2>My Activity</h2>
+                        <p>Your saved predictions and food donations.</p>
+                    </div>
+                    <h3 class="account-subheading">Recent Predictions</h3>
+                    {% if recent_predictions %}
+                        <div class="account-table-wrap">
+                            <table class="account-table">
+                                <thead><tr><th>ID</th><th>Date</th><th>Food</th><th>Recommended</th><th>Predicted Waste</th></tr></thead>
+                                <tbody>
+                                    {% for item in recent_predictions %}
+                                        <tr><td>#{{ item.id }}</td><td>{{ item.created_at or '—' }}</td><td>{{ item.food_name or 'Food prediction' }}</td><td>{{ item.recommended_food or 0 }} kg</td><td>{{ item.predicted_waste or 0 }} kg</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="account-empty">No predictions recorded yet.</div>
+                    {% endif %}
+                    <h3 class="account-subheading">Recent Donations</h3>
+                    {% if recent_donations %}
+                        <div class="account-table-wrap">
+                            <table class="account-table">
+                                <thead><tr><th>Donation ID</th><th>Date</th><th>Food</th><th>Quantity</th><th>{% if user.user_type == 'Recipient' %}Donor{% else %}Recipient{% endif %}</th><th>Pickup Time</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    {% for item in recent_donations %}
+                                        <tr>
+                                            <td>DON{{ '%04d'|format(item.id) }}</td>
+                                            <td>{{ item.created_at or '—' }}</td>
+                                            <td>{{ item.food_name }}</td>
+                                            <td>{{ item.quantity }} {{ item.quantity_unit or 'kg' }}</td>
+                                            <td>{{ item.partner_name or ('Registered recipient' if user.user_type != 'Recipient' else 'FoodShare donor') }}</td>
+                                            <td>{{ item.pickup_time or '—' }}</td>
+                                            <td>{% if item.donation_status == 'Food Expired' %}Food Expired{% else %}{{ 'Completed' if item.status == 'Donated' else (item.status or 'Available') }}{% endif %}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="account-empty">No donations recorded yet.</div>
+                    {% endif %}
+                    <div class="account-actions">
+                        <a class="account-button account-button-light" href="/prediction-history">View Prediction History</a>
+                        <a class="account-button account-button-light" href="/donations">View Donations</a>
+                    </div>
+                </section>
+
+                <section class="account-panel" id="security" data-panel hidden>
+                    <div class="account-panel-heading">
+                        <h2>Security &amp; Account Settings</h2>
+                        <p>Change your password or manage your FoodShare account.</p>
+                    </div>
+                    <form method="POST" action="/profile/password">
+                        <h3 class="account-subheading">Change Password</h3>
+                        <div class="account-form-grid">
+                            <label class="account-field">Current Password
+                                <input type="password" name="current_password" autocomplete="current-password" required>
+                            </label>
+                            <label class="account-field">New Password
+                                <input type="password" name="new_password" autocomplete="new-password" minlength="8" required>
+                            </label>
+                            <label class="account-field">Confirm New Password
+                                <input type="password" name="confirm_password" autocomplete="new-password" minlength="8" required>
+                            </label>
+                        </div>
+                        <div class="account-actions">
+                            <button class="account-button" type="submit">Change Password</button>
+                        </div>
+                    </form>
+                    <hr class="account-divider">
+                    <h3 class="account-subheading">Account Management</h3>
+                    <p class="account-hint">Deleting your account permanently removes its profile, predictions, and connected donation records.</p>
+                    <form method="POST" action="/profile/delete" class="account-delete-form">
+                        <label class="account-field">Type DELETE to confirm
+                            <input type="text" name="confirmation" autocomplete="off" required>
+                        </label>
+                        <label class="account-field">Confirm with your password
+                            <input type="password" name="password" autocomplete="current-password" required>
+                        </label>
+                        <div class="account-actions">
+                            <button class="account-button account-button-danger" type="submit">Delete Account</button>
+                            <a class="account-button account-button-light" href="/logout">Logout</a>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+        <footer class="account-footer">© FoodShare · Smart Food Planning, Less Waste, More Sharing</footer>
+    </main>
+
+    <script>
+        const accountTabs = document.getElementById('accountTabs');
+        const accountPanels = document.querySelectorAll('[data-panel]');
+        function showAccountTab(id) {
+            accountPanels.forEach(panel => {
+                panel.hidden = panel.id !== id;
+            });
+            accountTabs.querySelectorAll('button').forEach(button => {
+                const selected = button.dataset.tab === id;
+                button.classList.toggle('selected', selected);
+                button.setAttribute('aria-selected', String(selected));
+            });
+        }
+        accountTabs.querySelectorAll('button').forEach(button => {
+            button.setAttribute('aria-selected', String(button.dataset.tab === 'personal'));
+            button.addEventListener('click', () => showAccountTab(button.dataset.tab));
+        });
+    </script>
+</body>
+</html>

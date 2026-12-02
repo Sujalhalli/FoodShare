@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History - FoodShare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-body prediction-history-page">
+    <div class="dash-app-layout">
+        <aside class="dash-sidebar">
+            <div class="dash-sidebar-top">
+                <a href="/dashboard" class="dash-brand-block">
+                    <div class="dash-brand-icon">
+                        <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
+                            <circle cx="18" cy="18" r="18" fill="#ffffff" fill-opacity="0.15"/>
+                            <path d="M12 24C12 24 13 18 18 14C23 10 25 10 25 10C25 10 25 12 22 17C19 22 14 24 12 24Z" fill="#4ade80"/>
+                            <path d="M17 15L12 24" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="dash-brand-text">
+                        <span class="dash-brand-title">FoodShare</span>
+                        <span class="dash-brand-sub">Predict • Reduce • Donate</span>
+                    </div>
+                </a>
+                <nav class="dash-sidebar-nav" aria-label="Main navigation">
+                    <a href="/dashboard" class="dash-nav-item"><span class="history-nav-icon">⌂</span><span>Dashboard</span></a>
+                    <a href="/predict" class="dash-nav-item"><span class="history-nav-icon">⌁</span><span>Predict Food Waste</span></a>
+                    <a href="/surplus" class="dash-nav-item"><span class="history-nav-icon">▣</span><span>Surplus Food</span></a>
+                    <a href="/donations" class="dash-nav-item"><span class="history-nav-icon">♡</span><span>Donations</span></a>
+                    <a href="/prediction-history" class="dash-nav-item active"><span class="history-nav-icon">◷</span><span>Prediction History</span></a>
+                    <a href="/about" class="dash-nav-item" aria-label="About" title="About"><span class="history-nav-icon">ⓘ</span><span>About</span></a>
+                    <a href="/profile" class="dash-nav-item" aria-label="My Profile" title="My Profile"><svg class="dash-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>My Profile</span></a>
+                    <a href="/logout" class="dash-nav-item dash-nav-logout"><span class="history-nav-icon">⇥</span><span>Logout</span></a>
+                </nav>
+            </div>
+            <div class="dash-sidebar-leaves" aria-hidden="true">
+                <svg viewBox="0 0 160 140" width="160" height="140" fill="none"><path d="M-10 140 C10 100 35 60 85 45 C75 90 40 120 -10 140 Z" fill="#22c55e" opacity=".4"/><path d="M-20 140 C20 110 60 90 120 95 C90 120 50 135 -20 140 Z" fill="#4ade80" opacity=".3"/></svg>
+            </div>
+        </aside>
+
+        <main class="dash-main-area history-main">
+            <header class="dash-top-header">
+                <div class="history-breadcrumb">FoodShare <span>/</span> Prediction History</div>
+                <div class="dash-user-controls">
+                    <a href="/profile" class="dash-user-pill">
+                        <div class="dash-user-avatar"><span>{{ (session.name or 'U')[:1]|upper }}</span></div>
+                        <div class="dash-user-meta"><span class="dash-user-name">{{ session.name }}</span></div>
+                    </a>
+                </div>
+            </header>
+
+            <section class="history-content">
+                <div class="history-heading">
+                    <div>
+                        <h1>Prediction History</h1>
+                        <p>Review saved AI recommendations, predicted waste, and actual food usage.</p>
+                    </div>
+                    <a class="history-primary-button" href="/predict">+ New Prediction</a>
+                </div>
+
+                <div class="history-stats">
+                    <article class="history-stat-card">
+                        <span class="history-stat-icon history-icon-total" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                        </span>
+                        <div><p>Total Predictions</p><strong id="totalPredictions">{{ history_stats.total }}</strong></div>
+                    </article>
+                    <article class="history-stat-card">
+                        <span class="history-stat-icon history-icon-food" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M5 7c1-2 2-2 3 0M11 5c1-2 2-2 3 0M17 7c1-2 2-2 3 0"/></svg>
+                        </span>
+                        <div><p>Recommended Food</p><strong id="recommendedFood">{{ "%.2f"|format(history_stats.recommended_food) }} kg</strong></div>
+                    </article>
+                    <article class="history-stat-card">
+                        <span class="history-stat-icon history-icon-waste" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
+                        </span>
+                        <div><p>Predicted Waste</p><strong id="predictedWaste">{{ "%.2f"|format(history_stats.predicted_waste) }} kg</strong></div>
+                    </article>
+                    <article class="history-stat-card">
+                        <span class="history-stat-icon history-icon-actual" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+                        </span>
+                        <div><p>Actuals Recorded</p><strong id="actualsRecorded">{{ history_stats.actuals_recorded }}</strong></div>
+                    </article>
+                </div>
+
+                <section class="history-panel">
+                    <div class="history-panel-heading">
+                        <div>
+                            <h2>All Prediction Records</h2>
+                            <p>Search your saved predictions, then open a record to review or enter actuals.</p>
+                        </div>
+                        <button class="history-outline-button" type="button" id="exportPredictions">Export CSV</button>
+                    </div>
+
+                    <div class="history-filters">
+                        <label class="history-search">
+                            <span aria-hidden="true">⌕</span>
+                            <input type="search" id="predictionSearch" placeholder="Search by prediction ID (e.g. #12)" aria-label="Search by prediction ID">
+                        </label>
+                        <select id="mealFilter" aria-label="Filter by meal type">
+                            <option value="">All meal types</option>
+                            <option>Breakfast</option>
+                            <option>Lunch</option>
+                            <option>Dinner</option>
+                        </select>
+                        <select id="actualsFilter" aria-label="Filter by actual results">
+                            <option value="">All records</option>
+                            <option value="pending">Awaiting actuals</option>
+                            <option value="done">Actuals recorded</option>
+                        </select>
+                    </div>
+
+                    <div class="history-table-wrap">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Prediction ID / Date</th>
+                                    <th>Food Name</th>
+                                    <th>Meal / Event</th>
+                                    <th>Expected People</th>
+                                    <th>Recommended</th>
+                                    <th>Predicted Waste</th>
+                                    <th>Actuals</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="predictionRows">
+                                {% for item in predictions %}
+                                <tr data-prediction-index="{{ loop.index0 }}">
+                                    <td><strong class="history-id">#{{ item['id'] }}</strong><small>{{ item['created_at'] or '—' }}</small></td>
+                                    <td><strong>{{ item['food_name'] or '—' }}</strong><small>{{ item['day_of_week'] or 'Day not recorded' }}</small></td>
+                                    <td>{{ item['meal_type'] or '—' }}<small>{{ item['event_type'] or 'Event not recorded' }}</small></td>
+                                    <td>{{ item['people_served'] }}</td>
+                                    <td><strong>{{ "%.2f"|format(item['recommended_food']) if item['recommended_food'] is not none else '—' }}{% if item['recommended_food'] is not none %} kg{% endif %}</strong></td>
+                                    <td>{{ "%.2f"|format(item['predicted_waste']) }} kg</td>
+                                    <td><span class="history-actual-status {{ 'recorded' if item['actual_food_prepared'] is not none and item['actual_people_served'] is not none and item['actual_food_waste'] is not none else 'pending' }}">{{ 'Recorded' if item['actual_food_prepared'] is not none and item['actual_people_served'] is not none and item['actual_food_waste'] is not none else 'Pending' }}</span></td>
+                                    <td><button class="history-view-button" type="button" data-view-prediction="{{ loop.index0 }}">View details</button></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="history-empty" id="historyEmpty" {% if predictions %}hidden{% endif %}>
+                        <strong>No prediction records found.</strong>
+                        <p>Run a food prediction to automatically save the inputs and results here.</p>
+                        <a href="/predict">Make a prediction</a>
+                    </div>
+                    <p class="history-record-count" id="predictionCount">{{ predictions|length }} predictions</p>
+                </section>
+
+                <div class="history-banner">
+                    <div>
+                        <strong>Plan Smart · Reduce Waste · Donate Surplus</strong>
+                        <p>After serving the meal, record actual quantities to compare the prediction with real usage.</p>
+                    </div>
+                    <a class="history-outline-button" href="/surplus">Donate Surplus Food</a>
+                </div>
+                <p class="history-data-note">Older prediction records remain available. Recommended-food totals include records saved after detailed prediction tracking was added.</p>
+            </section>
+        </main>
+    </div>
+
+    <dialog class="history-dialog" id="predictionDialog" aria-labelledby="predictionDialogTitle">
+        <div class="history-dialog-header">
+            <div><span>Saved AI prediction</span><h2 id="predictionDialogTitle">Prediction Details</h2></div>
+            <button type="button" class="history-dialog-close" id="closePredictionDialog" aria-label="Close details">×</button>
+        </div>
+        <div class="history-dialog-body">
+            <div id="predictionDetailSections"></div>
+            <section class="history-detail-section">
+                <h3>Actual Food Usage (After Serving)</h3>
+                <p class="history-actual-note">Enter measurements after the meal. These actual results are stored separately from the model's predictions.</p>
+                <form id="actualsForm" class="history-actual-form">
+                    <label>Actual Food Prepared (kg)<input name="actual_food_prepared" type="number" min="0" step="0.01" required></label>
+                    <label>Actual People Served<input name="actual_people_served" type="number" min="0" step="1" required></label>
+                    <label>Actual Food Waste (kg)<input name="actual_food_waste" type="number" min="0" step="0.01" required></label>
+                    <div class="history-actual-actions">
+                        <button class="history-primary-button" type="submit">Save Actual Results</button>
+                        <span id="actualsMessage" role="status"></span>
+                    </div>
+                </form>
+            </section>
+            <div class="history-feedback" id="predictionFeedback"></div>
+        </div>
+    </dialog>
+
+    <script type="application/json" id="predictionRecordsData">{{ predictions|tojson }}</script>
+    <script>
+        const predictionRecords = JSON.parse(document.getElementById('predictionRecordsData').textContent);
+        const searchField = document.getElementById('predictionSearch');
+        const mealFilter = document.getElementById('mealFilter');
+        const actualsFilter = document.getElementById('actualsFilter');
+        const predictionRows = Array.from(document.querySelectorAll('#predictionRows tr'));
+        const historyEmpty = document.getElementById('historyEmpty');
+        const predictionDialog = document.getElementById('predictionDialog');
+        let selectedPrediction = null;
+
+        function hasActuals(record) {
+            return record.actual_food_prepared !== null
+                && record.actual_food_prepared !== undefined
+                && record.actual_people_served !== null
+                && record.actual_people_served !== undefined
+                && record.actual_food_waste !== null
+                && record.actual_food_waste !== undefined;
+        }
+
+        function formatNumber(value) {
+            return value === null || value === undefined || value === ''
+                ? '—'
+                : Number(value).toLocaleString(undefined, { maximumFractionDigits: 2 });
+        }
+
+        function applyPredictionFilters() {
+            const query = searchField.value.trim().toLocaleLowerCase();
+            const predictionIdQuery = query.replace(/^#\s*/, '');
+            const selectedMeal = mealFilter.value;
+            const selectedActuals = actualsFilter.value;
+            let visible = 0;
+
+            predictionRows.forEach((row) => {
+                const record = predictionRecords[Number(row.dataset.predictionIndex)];
+                const recorded = hasActuals(record);
+                const matches = (!query || (
+                    predictionIdQuery !== ''
+                    && String(record.id).includes(predictionIdQuery)
+                ))
+                    && (!selectedMeal || record.meal_type === selectedMeal)
+                    && (!selectedActuals || (selectedActuals === 'done') === recorded);
+                row.hidden = !matches;
+                if (matches) visible += 1;
+            });
+
+            historyEmpty.hidden = visible > 0;
+            document.getElementById('predictionCount').textContent =
+                `Showing ${visible} of ${predictionRecords.length} predictions`;
+        }
+
+        function addDetailGrid(section, title, entries) {
+            const wrapper = document.createElement('section');
+            wrapper.className = 'history-detail-section';
+            const heading = document.createElement('h3');
+            heading.textContent = title;
+            const grid = document.createElement('div');
+            grid.className = 'history-detail-grid';
+            entries.forEach(([label, value]) => {
+                const item = document.createElement('div');
+                item.className = 'history-detail-item';
+                const caption = document.createElement('span');
+                caption.textContent = label;
+                const result = document.createElement('strong');
+                result.textContent = value === null || value === undefined || value === ''
+                    ? '—'
+                    : String(value);
+                item.append(caption, result);
+                grid.append(item);
+            });
+            wrapper.append(heading, grid);
+            section.append(wrapper);
+        }
+
+        function refreshActualSummary(record) {
+            const section = Array.from(
+                document.querySelectorAll('#predictionDetailSections .history-detail-section')
+            ).find((item) => item.querySelector('h3').textContent === 'Actual Results');
+            if (!section) return;
+
+            const values = [
+                record.actual_food_prepared === null ? 'Not recorded' : `${formatNumber(record.actual_food_prepared)} kg`,
+                record.actual_people_served,
+                record.actual_food_waste === null ? 'Not recorded' : `${formatNumber(record.actual_food_waste)} kg`,
+                record.actual_recorded_at
+            ];
+            section.querySelectorAll('.history-detail-item strong').forEach((value, index) => {
+                value.textContent = values[index] === null || values[index] === undefined || values[index] === ''
+                    ? '—'
+                    : String(values[index]);
+            });
+        }
+
+        function showPrediction(index) {
+            selectedPrediction = predictionRecords[index];
+            const record = selectedPrediction;
+            const sections = document.getElementById('predictionDetailSections');
+            sections.replaceChildren();
+            document.getElementById('predictionDialogTitle').textContent = `Prediction #${record.id}`;
+
+            addDetailGrid(sections, 'Prediction Information', [
+                ['Prediction ID', `#${record.id}`],
+                ['User ID', record.user_id],
+                ['Prediction Date', record.created_at],
+                ['Model Name', record.model_name],
+                ['Model Version', record.model_version]
+            ]);
+            addDetailGrid(sections, 'Food & Planning Details', [
+                ['Food Name', record.food_name],
+                ['Meal Type', record.meal_type],
+                ['Day of Week', record.day_of_week],
+                ['Expected People', record.people_served],
+                ['Event Type', record.event_type],
+                ['Weather', record.weather_condition],
+                ['Expected Attendance', record.expected_attendance]
+            ]);
+            addDetailGrid(sections, 'Historical Inputs', [
+                ['Previous Food Prepared', `${formatNumber(record.food_prepared)} kg`],
+                ['Previous People Served', record.previous_people_served],
+                ['Previous Food Waste', `${formatNumber(record.previous_waste)} kg`]
+            ]);
+            addDetailGrid(sections, 'AI Prediction Results', [
+                ['Recommended Food Quantity', record.recommended_food === null ? '—' : `${formatNumber(record.recommended_food)} kg`],
+                ['Expected Consumption', record.expected_consumption === null ? '—' : `${formatNumber(record.expected_consumption)} kg`],
+                ['Predicted Food Waste', `${formatNumber(record.predicted_waste)} kg`],
+                ['Waste Level', record.waste_status]
+            ]);
+            addDetailGrid(sections, 'Actual Results', [
+                ['Actual Food Prepared', record.actual_food_prepared === null ? 'Not recorded' : `${formatNumber(record.actual_food_prepared)} kg`],
+                ['Actual People Served', record.actual_people_served],
+                ['Actual Food Waste', record.actual_food_waste === null ? 'Not recorded' : `${formatNumber(record.actual_food_waste)} kg`],
+                ['Recorded At', record.actual_recorded_at]
+            ]);
+
+            const form = document.getElementById('actualsForm');
+            form.action = `/prediction-history/${encodeURIComponent(record.id)}/actuals`;
+            form.elements.actual_food_prepared.value = record.actual_food_prepared ?? '';
+            form.elements.actual_people_served.value = record.actual_people_served ?? '';
+            form.elements.actual_food_waste.value = record.actual_food_waste ?? '';
+            document.getElementById('actualsMessage').textContent = '';
+
+            const feedback = document.getElementById('predictionFeedback');
+            feedback.replaceChildren();
+            const label = document.createElement('span');
+            label.textContent = `Your feedback: ${record.feedback || 'Not reviewed yet'}`;
+            feedback.append(label);
+            const message = document.createElement('p');
+            message.className = 'history-feedback-message';
+            message.setAttribute('role', 'status');
+            message.setAttribute('aria-live', 'polite');
+            if (record.feedback === 'Useful' || record.feedback === 'Not Useful') {
+                message.textContent = 'Thanks for your feedback.';
+                message.classList.add('success');
+            }
+            feedback.append(message);
+
+            const buttons = [];
+            if (record.feedback !== 'Useful' && record.feedback !== 'Not Useful') {
+                ['Useful', 'Not Useful'].forEach((value) => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.textContent = value;
+                    button.addEventListener('click', async () => {
+                        buttons.forEach((item) => { item.disabled = true; });
+                        message.textContent = 'Saving your feedback...';
+                        message.className = 'history-feedback-message';
+                        try {
+                            const response = await fetch(
+                                `/prediction-feedback/${encodeURIComponent(record.id)}/${encodeURIComponent(value)}`,
+                                {
+                                    method: 'POST',
+                                    credentials: 'same-origin',
+                                    headers: { Accept: 'application/json' }
+                                }
+                            );
+                            const result = await response.json();
+                            if (!response.ok) throw new Error(result.error || 'Could not save your feedback.');
+
+                            record.feedback = result.feedback;
+                            label.textContent = `Your feedback: ${result.feedback}`;
+                            message.textContent = result.message;
+                            message.className = 'history-feedback-message success';
+                            buttons.forEach((item) => item.remove());
+                        } catch (error) {
+                            message.textContent = error.message;
+                            message.className = 'history-feedback-message error';
+                            buttons.forEach((item) => { item.disabled = false; });
+                        }
+                    });
+                    buttons.push(button);
+                    feedback.append(button);
+                });
+            }
+
+            predictionDialog.showModal();
+        }
+
+        function updateStatistics() {
+            const sum = (key) => predictionRecords.reduce(
+                (total, record) => total + Number(record[key] || 0),
+                0
+            );
+            document.getElementById('totalPredictions').textContent = predictionRecords.length;
+            document.getElementById('recommendedFood').textContent = `${formatNumber(sum('recommended_food'))} kg`;
+            document.getElementById('predictedWaste').textContent = `${formatNumber(sum('predicted_waste'))} kg`;
+            document.getElementById('actualsRecorded').textContent = predictionRecords.filter(hasActuals).length;
+            applyPredictionFilters();
+        }
+
+        document.getElementById('predictionRows').addEventListener('click', (event) => {
+            const button = event.target.closest('[data-view-prediction]');
+            if (button) showPrediction(Number(button.dataset.viewPrediction));
+        });
+        [searchField, mealFilter, actualsFilter].forEach((control) => {
+            control.addEventListener('input', applyPredictionFilters);
+            control.addEventListener('change', applyPredictionFilters);
+        });
+        document.getElementById('closePredictionDialog').addEventListener('click', () => predictionDialog.close());
+
+        document.getElementById('actualsForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const message = document.getElementById('actualsMessage');
+            const formData = new FormData(form);
+            const prepared = Number(formData.get('actual_food_prepared'));
+            const people = Number(formData.get('actual_people_served'));
+            const waste = Number(formData.get('actual_food_waste'));
+
+            if (waste > prepared) {
+                message.textContent = 'Actual waste cannot exceed actual food prepared.';
+                message.className = 'error';
+                return;
+            }
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    body: formData
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || 'Could not save actual results.');
+
+                selectedPrediction.actual_food_prepared = result.actual_food_prepared;
+                selectedPrediction.actual_people_served = result.actual_people_served;
+                selectedPrediction.actual_food_waste = result.actual_food_waste;
+                selectedPrediction.actual_recorded_at = result.actual_recorded_at;
+                message.textContent = result.message;
+                message.className = 'success';
+                refreshActualSummary(selectedPrediction);
+                updateStatistics();
+                const row = predictionRows[predictionRecords.indexOf(selectedPrediction)];
+                const status = row.querySelector('.history-actual-status');
+                status.textContent = 'Recorded';
+                status.classList.remove('pending');
+                status.classList.add('recorded');
+            } catch (error) {
+                message.textContent = error.message;
+                message.className = 'error';
+            }
+        });
+
+        document.getElementById('exportPredictions').addEventListener('click', () => {
+            const columns = [
+                'id', 'created_at', 'food_name', 'meal_type', 'day_of_week',
+                'people_served', 'event_type', 'weather_condition',
+                'expected_attendance', 'food_prepared', 'previous_people_served',
+                'previous_waste', 'recommended_food', 'expected_consumption',
+                'predicted_waste', 'model_name', 'model_version',
+                'actual_food_prepared', 'actual_people_served', 'actual_food_waste'
+            ];
+            const csv = [
+                columns.join(','),
+                ...predictionRecords.map((record) => columns.map((key) =>
+                    `"${String(record[key] ?? '').replace(/"/g, '""')}"`
+                ).join(','))
+            ].join('\r\n');
+            const file = new Blob([csv], { type: 'text/csv' });
+            const objectUrl = URL.createObjectURL(file);
+            const link = document.createElement('a');
+            link.href = objectUrl;
+            link.download = 'foodshare_prediction_history.csv';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        });
+
+        updateStatistics();
+    </script>
+</body>
+</html>

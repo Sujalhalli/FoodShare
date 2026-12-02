@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodShare - Food Waste Prediction & Surplus Food Donation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-hero-wrapper">
+
+    <!-- Clean Vector Corner Foliage & Soft Ambient Glow (No ghosted images) -->
+    <div class="corner-leaf-art">
+        <svg viewBox="0 0 160 140" width="160" height="140" fill="none">
+            <path d="M-10 -10 C30 30 70 40 120 15 C85 65 35 80 -10 65 Z" fill="#4ade80" opacity="0.35"/>
+            <path d="M-20 20 C20 60 50 100 100 110 C65 115 15 100 -20 75 Z" fill="#22c55e" opacity="0.25"/>
+            <path d="M10 -20 C50 10 95 30 135 25 C100 70 55 60 10 30 Z" fill="#15803d" opacity="0.2"/>
+        </svg>
+    </div>
+    <div class="ambient-glow-top-right"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="modern-navbar">
+        <a href="/" class="nav-brand-group">
+            <div class="brand-emblem-wrap">
+                <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+                    <circle cx="18" cy="18" r="18" fill="#0e5927"/>
+                    <path d="M12 24C12 24 13 18 18 14C23 10 25 10 25 10C25 10 25 12 22 17C19 22 14 24 12 24Z" fill="#4ade80"/>
+                    <path d="M17 15L12 24" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M20 12C21 15 20 19 15 22" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="brand-info">
+                <span class="brand-main-title">FoodShare</span>
+                <span class="brand-tagline-text">Predict • Reduce • Donate</span>
+            </div>
+        </a>
+
+        <div class="nav-action-buttons">
+            <a href="/login-page" onclick="switchAuthTab('login'); return false;" class="nav-pill-btn nav-pill-login">Login</a>
+            <a href="/signup" onclick="switchAuthTab('signup'); return false;" class="nav-pill-btn nav-pill-signup">Sign Up</a>
+        </div>
+    </header>
+
+    <!-- Main Hero 2-Column Section -->
+    <main class="modern-hero-grid" id="features">
+        
+        <!-- Left Hero Content Column -->
+        <section class="hero-left-content">
+            <div class="ai-solution-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                </svg>
+                <span>AI Powered Solution</span>
+            </div>
+
+            <h1 class="hero-main-heading">
+                Food Waste Prediction &<br>
+                Surplus Food Donation
+            </h1>
+
+            <p class="hero-sub-description">
+                Predict food waste, manage surplus food, and donate to those in need. Let's reduce food waste and build a hunger-free community.
+            </p>
+
+            <div class="hero-features-strip">
+                <div class="hero-feature-box">
+                    <div class="feature-emblem">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e5927" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </div>
+                    <span class="feature-title-label">Predict<br>Food Waste</span>
+                </div>
+
+                <div class="hero-feature-box">
+                    <div class="feature-emblem">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e5927" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <span class="feature-title-label">Donate<br>Surplus Food</span>
+                </div>
+
+                <div class="hero-feature-box">
+                    <div class="feature-emblem">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e5927" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <span class="feature-title-label">Help<br>Communities</span>
+                </div>
+            </div>
+
+            <!-- Food Donation Box Photo Graphic -->
+            <div class="hero-food-box-wrapper">
+                <img src="{{ url_for('static', filename='images/food_box.jpg') }}" alt="Food Donation Box with fresh produce" class="hero-food-box-img">
+            </div>
+        </section>
+
+        <!-- Right Floating Auth Card Column -->
+        <section class="hero-right-card">
+            <div class="auth-card-floating">
+
+                <!-- Segmented Tabs for Switching Between Login and Sign Up -->
+                <div class="auth-segmented-tabs">
+                    <button type="button" class="auth-tab-btn {% if active_tab != 'signup' %}active{% endif %}" id="tab-login-btn" onclick="switchAuthTab('login')">
+                        Login
+                    </button>
+                    <button type="button" class="auth-tab-btn {% if active_tab == 'signup' %}active{% endif %}" id="tab-signup-btn" onclick="switchAuthTab('signup')">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- Flash / Feedback Message Alert -->
+                {% if message %}
+                <div class="modern-alert {% if message_type == 'success' %}alert-success{% else %}alert-error{% endif %}">
+                    {% if message_type == 'success' %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    {% else %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    {% endif %}
+                    <span>{{ message }}</span>
+                </div>
+                {% endif %}
+
+                <!-- 1. LOGIN SECTION -->
+                <div id="login-section" class="{% if active_tab == 'signup' %}auth-view-hidden{% endif %}">
+                    <div class="card-header-block">
+                        <h2 class="card-main-title">Welcome Back!</h2>
+                        <p class="card-sub-title">Login to access your dashboard</p>
+                    </div>
+
+                    <form method="POST" action="/login" class="auth-form-body">
+                        <!-- Email Field -->
+                        <div class="auth-input-group">
+                            <span class="auth-icon-prefix">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                            </span>
+                            <input type="email" name="email" class="auth-text-field" placeholder="Enter your email" required autocomplete="email">
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="auth-input-group">
+                            <span class="auth-icon-prefix">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="login-pwd" name="password" class="auth-text-field has-suffix" placeholder="Enter your password" required autocomplete="current-password">
+                            <button type="button" class="auth-password-toggle-btn" onclick="togglePasswordVisibility('login-pwd', this)" title="Toggle password visibility">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Options Row: Remember Me & Forgot Password -->
+                        <div class="form-options-row">
+                            <label class="checkbox-wrap">
+                                <input type="checkbox" name="remember" checked>
+                                <span>Remember me</span>
+                            </label>
+                            <a href="javascript:void(0)" onclick="showForgotModal()" class="forgot-password-link">Forgot Password?</a>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="auth-primary-submit-btn">Login</button>
+
+                        <div class="auth-card-footer">
+                            Don't have an account?
+                            <a href="/signup" onclick="switchAuthTab('signup'); return false;" class="auth-switch-link">Sign Up</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 2. SIGN UP SECTION -->
+                <div id="signup-section" class="{% if active_tab != 'signup' %}auth-view-hidden{% endif %}">
+                    <div class="card-header-block">
+                        <h2 class="card-main-title">Create Account</h2>
+                        <p class="card-sub-title">Sign up to predict waste & donate surplus food</p>
+                    </div>
+
+                    <form method="POST" action="/signup" class="auth-form-body">
+                        <!-- Full Name Field -->
+                        <div class="auth-input-group">
+                            <span class="auth-icon-prefix">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <input type="text" name="name" class="auth-text-field" placeholder="Enter your full name" pattern="[A-Za-z][A-Za-z .'\-]{1,49}" required autocomplete="name">
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="auth-input-group">
+                            <span class="auth-icon-prefix">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                            </span>
+                            <input type="email" name="email" class="auth-text-field" placeholder="Enter your email" required autocomplete="email">
+                        </div>
+
+                        <!-- User Role Selection -->
+                        <div class="auth-input-group">
+                            <span class="auth-icon-prefix">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <polyline points="16 11 18 13 22 9"></polyline>
+                                </svg>
+                            </span>
+                            <select name="user_type" class="auth-select-field" required>
+                                <option value="" disabled selected>Select user role</option>
+                                <option value="Donor">Donor (Restaurant, Caterer, Household)</option>
+                                <option value="Recipient">Recipient (NGO, Shelter, Charity)</option>
+                            </select>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="auth-input-group">
+                            <span class="auth-icon-prefix">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="signup-pwd" name="password" minlength="6" class="auth-text-field has-suffix" placeholder="Create a password (min 6 chars)" required autocomplete="new-password">
+                            <button type="button" class="auth-password-toggle-btn" onclick="togglePasswordVisibility('signup-pwd', this)" title="Toggle password visibility">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Confirm Password Field -->
+                        <div class="auth-input-group">
+                            <span class="auth-icon-prefix">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="signup-pwd-confirm" name="confirm_password" minlength="6" class="auth-text-field has-suffix" placeholder="Confirm your password" required autocomplete="new-password">
+                            <button type="button" class="auth-password-toggle-btn" onclick="togglePasswordVisibility('signup-pwd-confirm', this)" title="Toggle password visibility">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Data storage acknowledgment -->
+                        <div class="form-options-row">
+                            <label class="checkbox-wrap">
+                                <input type="checkbox" name="terms_accepted" value="yes" required>
+                                <span>I acknowledge that this prototype stores submitted account and form details.</span>
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="auth-primary-submit-btn">Create Account</button>
+
+                        <div class="auth-card-footer">
+                            Already have an account?
+                            <a href="/login-page" onclick="switchAuthTab('login'); return false;" class="auth-switch-link">Login</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotModal" class="simple-modal-overlay" onclick="if(event.target === this) closeForgotModal();">
+        <div class="simple-modal-box">
+            <button class="modal-close-icon" onclick="closeForgotModal()">&times;</button>
+            <div class="modal-icon-wrap">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h3 class="modal-title">Password Recovery</h3>
+            <p class="modal-text">Password reset is not available in this prototype. Contact the project administrator to regain access.</p>
+            <button type="button" class="auth-primary-submit-btn modal-btn-confirm" onclick="closeForgotModal()">Got It</button>
+        </div>
+    </div>
+
+    <!-- Client-side Interactive Logic -->
+    <script>
+        function switchAuthTab(targetTab) {
+            const loginTabBtn = document.getElementById('tab-login-btn');
+            const signupTabBtn = document.getElementById('tab-signup-btn');
+            const loginSection = document.getElementById('login-section');
+            const signupSection = document.getElementById('signup-section');
+
+            if (targetTab === 'login') {
+                loginTabBtn.classList.add('active');
+                signupTabBtn.classList.remove('active');
+                loginSection.classList.remove('auth-view-hidden');
+                signupSection.classList.add('auth-view-hidden');
+                if (window.history && window.history.pushState) {
+                    window.history.pushState(null, '', '/login-page');
+                }
+            } else {
+                signupTabBtn.classList.add('active');
+                loginTabBtn.classList.remove('active');
+                loginSection.classList.add('auth-view-hidden');
+                signupSection.classList.remove('auth-view-hidden');
+                if (window.history && window.history.pushState) {
+                    window.history.pushState(null, '', '/signup');
+                }
+            }
+        }
+
+        function togglePasswordVisibility(fieldId, btn) {
+            const field = document.getElementById(fieldId);
+            if (!field) return;
+            if (field.type === 'password') {
+                field.type = 'text';
+                btn.style.color = '#0e5927';
+            } else {
+                field.type = 'password';
+                btn.style.color = '#94a3b8';
+            }
+        }
+
+        function showForgotModal() {
+            document.getElementById('forgotModal').style.display = 'flex';
+        }
+
+        function closeForgotModal() {
+            document.getElementById('forgotModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
