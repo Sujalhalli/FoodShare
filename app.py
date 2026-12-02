@@ -60,6 +60,7 @@ def recipient_profile_missing_fields(user, profile):
 
 def init_db():
     conn = get_db()
+    conn.execute("BEGIN IMMEDIATE")
 
     conn.execute("""
         CREATE TABLE IF NOT EXISTS users (
