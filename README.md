@@ -58,6 +58,22 @@ To run it manually:
 
 [![Docker CI](https://github.com/Sujalhalli/FoodShare/actions/workflows/docker-ci.yml/badge.svg)](https://github.com/Sujalhalli/FoodShare/actions/workflows/docker-ci.yml)
 
+## Project documentation
+
+- [Project overview](docs/PROJECT_OVERVIEW.md)
+- [System architecture](docs/SYSTEM_ARCHITECTURE.md)
+- [Installation guide](docs/INSTALLATION_GUIDE.md)
+- [User manual](docs/USER_MANUAL.md)
+- [Docker implementation](docs/DOCKER_IMPLEMENTATION.md)
+- [GitHub implementation](docs/GITHUB_IMPLEMENTATION.md)
+- [CI workflow](docs/CI_WORKFLOW.md)
+- [Testing report](docs/TESTING_REPORT.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Viva questions](docs/VIVA_QUESTIONS.md)
+- [Project handover](docs/PROJECT_HANDOVER.md)
+- [Screenshot and presentation guide](docs/SCREENSHOT_GUIDE.md)
+- [Report and PPT content](docs/REPORT_PPT_CONTENT.md)
+
 ## System architecture
 
 ```text
