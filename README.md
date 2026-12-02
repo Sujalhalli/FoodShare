@@ -29,6 +29,35 @@ FoodShare is a Flask-based mini-project that helps users predict food waste befo
 | Containerization | Docker, Docker Compose |
 | Version control | Git and GitHub |
 
+## GitHub Actions CI
+
+The workflow in `.github/workflows/docker-ci.yml` runs for pushes and pull requests targeting `main`, and can also be started manually.
+
+It:
+
+- Builds the existing Dockerfile using Docker Buildx.
+- Starts an isolated temporary container with a temporary SQLite database.
+- Uses a temporary CI-only secret.
+- Verifies public pages, stylesheet delivery, protected-route redirects, database tables, and the trained Random Forest model.
+- Stops and removes the temporary container after testing.
+
+No real `.env`, private database, password, or uploaded image is used in CI.
+
+To view workflow results:
+
+1. Open the [FoodShare GitHub repository](https://github.com/Sujalhalli/FoodShare).
+2. Select **Actions**.
+3. Open **Docker CI** and choose a run.
+
+To run it manually:
+
+1. Open **Actions**.
+2. Select **Docker CI**.
+3. Select **Run workflow**.
+4. Choose `main` and select **Run workflow**.
+
+[![Docker CI](https://github.com/Sujalhalli/FoodShare/actions/workflows/docker-ci.yml/badge.svg)](https://github.com/Sujalhalli/FoodShare/actions/workflows/docker-ci.yml)
+
 ## System architecture
 
 ```text
