@@ -1793,11 +1793,51 @@ body.auth-hero-wrapper .auth-form-body {
 }
 
 @media (max-width: 580px) {
+    .ambient-glow-top-right {
+        display: none;
+    }
+
     .modern-navbar {
-        padding: 16px 20px;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 12px 12px;
+        gap: 8px;
+    }
+
+    .nav-brand-group {
+        min-width: 0;
+        gap: 6px;
+    }
+
+    .brand-emblem-wrap {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+    }
+
+    .brand-main-title {
+        font-size: 18px !important;
+    }
+
+    .brand-tagline-text {
+        display: none;
+    }
+
+    .nav-action-buttons {
+        flex: 0 0 auto;
+        gap: 6px;
+    }
+
+    .nav-pill-btn {
+        height: 34px !important;
+        min-width: 62px;
+        padding: 0 10px !important;
+        font-size: 12px !important;
     }
 
     .modern-hero-grid {
+        box-sizing: border-box;
+        width: 100%;
         padding: 0 16px;
     }
 
@@ -1811,6 +1851,9 @@ body.auth-hero-wrapper .auth-form-body {
     }
 
     .auth-card-floating {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
         padding: 24px 20px !important;
         border-radius: 22px !important;
     }
